@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Found Item - LostMate</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.15.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
+
+</head>
+<body>
+  <nav id="main-navbar"></nav>
+
+  <main class="container py-8">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-3xl font-bold mb-6 text-center bg-gradient-to-r from-indigo-400 to-blue-500 bg-clip-text text-transparent">
+        Report Found Item
+      </h2>
+      
+      <!-- Auth Guard Message -->
+      <div class="guest-link glass-panel p-8 text-center mb-8">
+        <p class="text-lg mb-4">You must be logged in to report a found item.</p>
+        <a href="login.html" class="btn btn-primary">Login / Sign Up</a>
+      </div>
+
+      <div class="auth-link hidden glass-panel p-8">
+        <form id="found-form" class="flex flex-col gap-6">
+          
+          <!-- Image Upload with Drag & Drop -->
+          <div id="drop-zone" class="border-2 border-dashed border-gray-600 rounded-xl p-8 text-center hover:border-indigo-400 transition-colors cursor-pointer relative">
+            <input type="file" id="item-photo" name="photo" accept="image/*" multiple class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+            <div class="pointer-events-none">
+              <svg class="w-16 h-16 mx-auto mb-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+              </svg>
+              <p class="text-gray-400 mb-2">Drag & drop or click to upload photos</p>
+              <p class="text-xs text-gray-500">AI will analyze these images (Required)</p>
+            </div>
+          </div>
+          
+          <!-- Image Preview -->
+          <div id="image-preview" class="hidden grid grid-cols-2 gap-4"></div>
+
+          <div>
+            <label class="block text-sm text-gray-400 mb-2">What did you find?</label>
+            <input type="text" name="title" placeholder="e.g. Blue Water Bottle" class="input-field" required>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm text-gray-400 mb-2">Category</label>
+              <select name="category" class="input-field">
+                <option value="electronics">Electronics</option>
+                <option value="documents">Documents/ID</option>
+                <option value="clothing">Clothing</option>
+                <option value="accessories">Accessories</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400 mb-2">Date Found</label>
+              <input type="date" name="date" class="input-field date-input" required>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm text-gray-400 mb-2">Where did you find it?</label>
+            <input type="text" name="location" placeholder="e.g. Cafeteria Table 4" class="input-field" required>
+          </div>
+
+          <div>
+            <label class="block text-sm text-gray-400 mb-2">Description</label>
+            <textarea name="description" rows="4" placeholder="Any specific details?" class="input-field resize-none"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm text-gray-400 mb-2">Contact Email</label>
+              <input type="email" name="email" placeholder="student@college.edu" class="input-field" required>
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400 mb-2">Contact Phone (Optional)</label>
+              <input type="tel" name="phone" placeholder="+1 234 567 890" class="input-field">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-full mt-4 bg-gradient-to-r from-indigo-500 to-blue-500">
+            Submit Report
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/application.js"></script>
+</body>
+</html>

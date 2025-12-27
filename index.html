@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LostMate - AI Powered Lost & Found</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- TensorFlow.js & MobileNet -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.15.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+  <!-- Fuse.js -->
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
+</head>
+<body>
+  <nav id="main-navbar"></nav>
+
+  <main class="container py-8">
+    <!-- Hero Section -->
+    <section class="text-center py-16 md:py-24">
+      <div class="inline-block mb-4 px-4 py-2 bg-indigo-500/10 border border-indigo-500/20 rounded-full">
+        <span class="text-indigo-300 text-sm font-medium">🤖 AI-Powered Matching</span>
+      </div>
+      <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 bg-gradient-to-r from-indigo-300 via-purple-300 to-pink-300 bg-clip-text text-transparent drop-shadow-lg animate-fade-in leading-tight">
+        Find What's Yours.<br/>Reunite What's Lost.
+      </h1>
+      <p class="text-lg md:text-xl text-gray-300 mb-12 max-w-2xl mx-auto animate-fade-in leading-relaxed" style="animation-delay: 0.2s">
+        The intelligent lost and found system that uses AI image recognition and smart matching to connect lost items with their owners instantly.
+      </p>
+      
+      <div class="flex flex-col md:flex-row justify-center gap-6 mb-16 animate-fade-in" style="animation-delay: 0.4s">
+        <a href="lost.html" class="group relative overflow-hidden rounded-2xl p-1 bg-gradient-to-br from-pink-500 to-rose-500 hover:scale-105 transition-transform duration-300 w-full md:w-72">
+          <div class="bg-slate-900/90 h-full w-full rounded-xl p-8 flex flex-col items-center gap-4 group-hover:bg-opacity-80 transition-all">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-pink-500/20 to-rose-500/20 flex items-center justify-center mb-2">
+              <svg class="w-8 h-8 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <h3 class="text-2xl font-bold text-white">I Lost Something</h3>
+            <p class="text-gray-400 text-sm text-center">Search our database for your missing item</p>
+          </div>
+        </a>
+
+        <a href="found.html" class="group relative overflow-hidden rounded-2xl p-1 bg-gradient-to-br from-indigo-500 to-blue-500 hover:scale-105 transition-transform duration-300 w-full md:w-72">
+          <div class="bg-slate-900/90 h-full w-full rounded-xl p-8 flex flex-col items-center gap-4 group-hover:bg-opacity-80 transition-all">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-indigo-500/20 to-blue-500/20 flex items-center justify-center mb-2">
+              <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 class="text-2xl font-bold text-white">I Found Something</h3>
+            <p class="text-gray-400 text-sm text-center">Report an item you found to help others</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+        <div class="glass-panel p-6 text-center">
+          <div class="text-3xl font-bold text-indigo-400 mb-2">50%</div>
+          <div class="text-sm text-gray-400">Image Match</div>
+        </div>
+        <div class="glass-panel p-6 text-center">
+          <div class="text-3xl font-bold text-purple-400 mb-2">30%</div>
+          <div class="text-sm text-gray-400">Text Match</div>
+        </div>
+        <div class="glass-panel p-6 text-center">
+          <div class="text-3xl font-bold text-pink-400 mb-2">12%</div>
+          <div class="text-sm text-gray-400">Location</div>
+        </div>
+        <div class="glass-panel p-6 text-center">
+          <div class="text-3xl font-bold text-blue-400 mb-2">8%</div>
+          <div class="text-sm text-gray-400">Date</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 max-w-5xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">How It Works</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="glass-panel p-8 text-center hover:scale-105 transition-transform">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-indigo-500/20 to-purple-500/20 flex items-center justify-center">
+            <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">1. Upload & Analyze</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Found something? Upload a photo. Our AI analyzes the image using TensorFlow.js to create a unique fingerprint.</p>
+        </div>
+
+        <div class="glass-panel p-8 text-center hover:scale-105 transition-transform">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center">
+            <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">2. Smart Matching</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Lost something? Describe it. Our engine searches using image similarity, keywords, location, and date to find matches.</p>
+        </div>
+
+        <div class="glass-panel p-8 text-center hover:scale-105 transition-transform">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-pink-500/20 to-rose-500/20 flex items-center justify-center">
+            <svg class="w-8 h-8 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">3. Connect & Reunite</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Found a match? Contact the finder instantly via email or phone. Reunite with your belongings in minutes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 text-center">
+      <div class="glass-panel p-12 max-w-3xl mx-auto">
+        <h2 class="text-3xl font-bold mb-4">Ready to Get Started?</h2>
+        <p class="text-gray-300 mb-8">Join our community and help reunite lost items with their owners.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="found.html" class="btn btn-primary px-8 py-3">Report Found Item</a>
+          <a href="lost.html" class="btn btn-outline px-8 py-3">Search for Lost Item</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center py-6 text-gray-500 text-sm glass-panel mt-8 mx-4 mb-4">
+    <p>© <span id="current-year"></span> LostMate. AI Powered Lost & Found System.</p>
+  </footer>
+
+  <script type="module" src="js/application.js"></script>
+</body>
+</html>

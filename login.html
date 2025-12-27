@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Signup - LostMate</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <nav id="main-navbar"></nav>
+
+  <main class="container py-12 flex items-center justify-center min-h-[80vh]">
+    <div class="glass-panel p-8 w-full max-w-md relative overflow-hidden">
+      
+      <!-- Login Form -->
+      <div id="login-view" class="transition-all duration-300">
+        <h2 class="text-3xl font-bold text-center mb-8">Welcome Back</h2>
+        <form id="login-form" class="flex flex-col gap-4">
+          <div>
+            <label class="block text-sm text-gray-400 mb-2">Email</label>
+            <input type="email" name="email" class="input-field" placeholder="student@college.edu" required>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-2">Password</label>
+            <input type="password" name="password" class="input-field" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-full mt-4">Login</button>
+        </form>
+
+        <div class="my-6 flex items-center gap-4">
+          <div class="h-px bg-gray-700 flex-1"></div>
+          <span class="text-gray-500 text-sm">OR</span>
+          <div class="h-px bg-gray-700 flex-1"></div>
+        </div>
+
+        <button id="google-login-btn" class="btn btn-outline w-full flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.23-7.27c3.04 0 4.96 1.77 4.96 1.77l2.03-2.03C17.07 2.5 14.52 1 12.23 1c-6.07 0-11 4.93-11 11s4.93 11 11 11c6.05 0 10.6-4.38 10.6-10.56c0-.58-.06-1.1-.16-1.63z"/></svg>
+          Sign in with Google
+        </button>
+
+        <p class="text-center mt-6 text-gray-400 text-sm">
+          Don't have an account? <button id="show-signup" class="text-indigo-400 hover:text-indigo-300 font-semibold">Sign Up</button>
+        </p>
+      </div>
+
+      <!-- Signup Form -->
+      <div id="signup-view" class="hidden transition-all duration-300">
+        <h2 class="text-3xl font-bold text-center mb-8">Create Account</h2>
+        <form id="signup-form" class="flex flex-col gap-4">
+          <div>
+            <label class="block text-sm text-gray-400 mb-2">Full Name</label>
+            <input type="text" name="name" class="input-field" placeholder="John Doe" required>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-2">Email</label>
+            <input type="email" name="email" class="input-field" placeholder="student@college.edu" required>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-2">Password</label>
+            <input type="password" name="password" class="input-field" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-full mt-4">Sign Up</button>
+        </form>
+
+        <div class="my-6 flex items-center gap-4">
+          <div class="h-px bg-gray-700 flex-1"></div>
+          <span class="text-gray-500 text-sm">OR</span>
+          <div class="h-px bg-gray-700 flex-1"></div>
+        </div>
+
+        <button id="google-signup-btn" class="btn btn-outline w-full flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.23-7.27c3.04 0 4.96 1.77 4.96 1.77l2.03-2.03C17.07 2.5 14.52 1 12.23 1c-6.07 0-11 4.93-11 11s4.93 11 11 11c6.05 0 10.6-4.38 10.6-10.56c0-.58-.06-1.1-.16-1.63z"/></svg>
+          Continue with Google
+        </button>
+
+        <p class="text-center mt-6 text-gray-400 text-sm">
+          Already have an account? <button id="show-login" class="text-indigo-400 hover:text-indigo-300 font-semibold">Login</button>
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <script type="module">
+    import { signInWithEmail, signUpWithEmail, signInWithGoogle } from './js/auth.js';
+    import { showLoading, hideLoading, showToast } from './js/ui.js';
+    import { initNavbar } from './js/navbar.js';
+
+    // Init Navbar
+    initNavbar();
+
+    // Toggle Views
+    const loginView = document.getElementById('login-view');
+    const signupView = document.getElementById('signup-view');
+    
+    document.getElementById('show-signup').onclick = () => {
+      loginView.classList.add('hidden');
+      signupView.classList.remove('hidden');
+    };
+    
+    document.getElementById('show-login').onclick = () => {
+      signupView.classList.add('hidden');
+      loginView.classList.remove('hidden');
+    };
+
+    // Handlers
+    document.getElementById('login-form').onsubmit = async (e) => {
+      e.preventDefault();
+      showLoading('Logging in...');
+      const email = e.target.email.value;
+      const password = e.target.password.value;
+      try {
+        await signInWithEmail(email, password);
+        window.location.href = 'index.html';
+      } catch (err) {
+        hideLoading();
+        showToast(err.message, 'error');
+      }
+    };
+
+    document.getElementById('signup-form').onsubmit = async (e) => {
+      e.preventDefault();
+      showLoading('Creating Account...');
+      const name = e.target.name.value;
+      const email = e.target.email.value;
+      const password = e.target.password.value;
+      try {
+        await signUpWithEmail(email, password, name);
+        window.location.href = 'index.html';
+      } catch (err) {
+        hideLoading();
+        showToast(err.message, 'error');
+      }
+    };
+
+    document.getElementById('google-login-btn').onclick = async () => {
+      try {
+        await signInWithGoogle();
+        window.location.href = 'index.html';
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    };
+
+    document.getElementById('google-signup-btn').onclick = async () => {
+      try {
+        await signInWithGoogle();
+        window.location.href = 'index.html';
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    };
+  </script>
+</body>
+</html>

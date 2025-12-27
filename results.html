@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Results - LostMate</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.15.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
+</head>
+<body>
+  <nav id="main-navbar"></nav>
+
+  <main class="container py-8">
+    <h2 class="text-3xl font-bold mb-8 text-center">Potential Matches</h2>
+    
+    <div id="results-container" class="flex flex-col gap-6 max-w-4xl mx-auto">
+      <!-- Results injected by JS -->
+      <div class="text-center py-12">
+        <div class="w-16 h-16 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mb-4 mx-auto"></div>
+        <p class="text-gray-400">Loading results...</p>
+      </div>
+    </div>
+    
+    <div class="text-center mt-12">
+      <a href="lost.html" class="btn btn-outline">New Search</a>
+    </div>
+  </main>
+
+  <script type="module" src="js/application.js"></script>
+</body>
+</html>

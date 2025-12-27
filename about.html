@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - LostMate</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.15.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
+</head>
+<body>
+  <nav id="main-navbar"></nav>
+
+  <main class="container py-8">
+    <!-- Hero Section -->
+    <section class="text-center py-16 max-w-4xl mx-auto">
+      <div class="inline-block mb-4 px-4 py-2 bg-purple-500/10 border border-purple-500/20 rounded-full">
+        <span class="text-purple-300 text-sm font-medium">💡 About Us</span>
+      </div>
+      <h1 class="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-purple-300 via-pink-300 to-indigo-300 bg-clip-text text-transparent animate-fade-in">
+        Reuniting People with Their Belongings
+      </h1>
+      <p class="text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto">
+        LostMate is an AI-powered platform designed to solve the common problem of lost belongings in high-density environments like colleges, airports, and offices.
+      </p>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="py-12 max-w-5xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div class="glass-panel p-8">
+          <div class="w-16 h-16 mb-6 rounded-full bg-gradient-to-br from-indigo-500/20 to-purple-500/20 flex items-center justify-center">
+            <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h2 class="text-2xl font-bold mb-4">Our Mission</h2>
+          <p class="text-gray-300 leading-relaxed">
+            To leverage cutting-edge AI technology to create a seamless, efficient system that helps people recover their lost items quickly and easily. We believe that losing something shouldn't mean losing it forever.
+          </p>
+        </div>
+
+        <div class="glass-panel p-8">
+          <div class="w-16 h-16 mb-6 rounded-full bg-gradient-to-br from-pink-500/20 to-rose-500/20 flex items-center justify-center">
+            <svg class="w-8 h-8 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h2 class="text-2xl font-bold mb-4">Privacy & Security</h2>
+          <p class="text-gray-300 leading-relaxed">
+            We value your privacy. Contact details are only revealed to users who find a potential match. All data is encrypted and stored securely using Firebase's industry-standard security protocols.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-12 max-w-5xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">How LostMate Works</h2>
+      <div class="space-y-6">
+        <div class="glass-panel p-8 flex flex-col md:flex-row gap-6 items-start hover:scale-[1.02] transition-transform">
+          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold text-xl">
+            1
+          </div>
+          <div class="flex-1">
+            <h3 class="text-xl font-bold mb-3 text-indigo-300">Report Found Items</h3>
+            <p class="text-gray-300 leading-relaxed">
+              Finders can upload photos and details of items they find. Our AI analyzes the image using <strong>TensorFlow.js MobileNet</strong> to extract visual features and create a unique fingerprint of the item.
+            </p>
+          </div>
+        </div>
+
+        <div class="glass-panel p-8 flex flex-col md:flex-row gap-6 items-start hover:scale-[1.02] transition-transform">
+          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white font-bold text-xl">
+            2
+          </div>
+          <div class="flex-1">
+            <h3 class="text-xl font-bold mb-3 text-purple-300">Search for Lost Items</h3>
+            <p class="text-gray-300 leading-relaxed">
+              Owners can describe what they lost. Our intelligent matching engine uses <strong>Fuse.js</strong> for fuzzy text matching and compares visual similarity, keywords, dates, and locations to find the best matches.
+            </p>
+          </div>
+        </div>
+
+        <div class="glass-panel p-8 flex flex-col md:flex-row gap-6 items-start hover:scale-[1.02] transition-transform">
+          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center text-white font-bold text-xl">
+            3
+          </div>
+          <div class="flex-1">
+            <h3 class="text-xl font-bold mb-3 text-pink-300">Connect & Reunite</h3>
+            <p class="text-gray-300 leading-relaxed">
+              If a match is found (with a score above 50%), the owner can instantly contact the finder via email or phone. Our system provides pre-filled contact templates to make communication easy and professional.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section class="py-12 max-w-5xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Powered by Advanced AI</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass-panel p-6 text-center">
+          <div class="text-4xl mb-4">🧠</div>
+          <h3 class="text-lg font-bold mb-2">TensorFlow.js</h3>
+          <p class="text-sm text-gray-400">Client-side image recognition using MobileNet for visual matching</p>
+        </div>
+        <div class="glass-panel p-6 text-center">
+          <div class="text-4xl mb-4">🔍</div>
+          <h3 class="text-lg font-bold mb-2">Fuse.js</h3>
+          <p class="text-sm text-gray-400">Fuzzy text search for typo-tolerant keyword matching</p>
+        </div>
+        <div class="glass-panel p-6 text-center">
+          <div class="text-4xl mb-4">🔥</div>
+          <h3 class="text-lg font-bold mb-2">Firebase</h3>
+          <p class="text-sm text-gray-400">Real-time database, authentication, and secure cloud storage</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Matching Algorithm Section -->
+    <section class="py-12 max-w-4xl mx-auto">
+      <div class="glass-panel p-10">
+        <h2 class="text-3xl font-bold text-center mb-8">Our Matching Algorithm</h2>
+        <p class="text-gray-300 text-center mb-8 leading-relaxed">
+          LostMate uses a sophisticated multi-factor scoring system to find the best matches:
+        </p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div class="text-center">
+            <div class="text-5xl font-bold text-indigo-400 mb-2">50%</div>
+            <div class="text-sm text-gray-400">Image Similarity</div>
+            <p class="text-xs text-gray-500 mt-2">Cosine similarity of visual embeddings</p>
+          </div>
+          <div class="text-center">
+            <div class="text-5xl font-bold text-purple-400 mb-2">30%</div>
+            <div class="text-sm text-gray-400">Text Match</div>
+            <p class="text-xs text-gray-500 mt-2">Fuzzy keyword matching</p>
+          </div>
+          <div class="text-center">
+            <div class="text-5xl font-bold text-pink-400 mb-2">12%</div>
+            <div class="text-sm text-gray-400">Location</div>
+            <p class="text-xs text-gray-500 mt-2">Haversine distance calculation</p>
+          </div>
+          <div class="text-center">
+            <div class="text-5xl font-bold text-blue-400 mb-2">8%</div>
+            <div class="text-sm text-gray-400">Date Proximity</div>
+            <p class="text-xs text-gray-500 mt-2">Time-based relevance</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 text-center">
+      <div class="glass-panel p-12 max-w-3xl mx-auto">
+        <h2 class="text-3xl font-bold mb-4">Ready to Find Your Lost Item?</h2>
+        <p class="text-gray-300 mb-8">Start your search now or help others by reporting found items.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="lost.html" class="btn btn-primary px-8 py-3">Search for Lost Item</a>
+          <a href="found.html" class="btn btn-outline px-8 py-3">Report Found Item</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center py-6 text-gray-500 text-sm glass-panel mt-8 mx-4 mb-4">
+    <p>© <span id="current-year"></span> LostMate. AI Powered Lost & Found System.</p>
+  </footer>
+
+  <script type="module" src="js/application.js"></script>
+</body>
+</html>
